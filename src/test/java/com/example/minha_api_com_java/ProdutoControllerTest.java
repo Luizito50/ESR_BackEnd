@@ -1,10 +1,19 @@
 package com.example.minha_api_com_java;
 
-import org.mockito.Mock;
+import tools.jackson.databind.ObjectMapper;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.MediaType;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
+
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(ProdutoController.class)
 public class ProdutoControllerTest {
@@ -12,7 +21,7 @@ public class ProdutoControllerTest {
     @Autowired 
     private MockMvc mockMvc;
 
-    @MockBean 
+   @MockitoBean
     private ProdutoService produtoService;
 
     @Autowired
@@ -21,11 +30,12 @@ public class ProdutoControllerTest {
     @Test
     void quandoCriarProduto_deveRetornarStatusCreatedEProduto() throws Exception {
         
-        Produto produtoNovo = new Produto(nome: "teclado Mecânico", preco: 450.0);
-        
-        Produto produtoSalvo = new Produto(id: 1L, nome: "teclado Mecânico", preco: 450.0);
-        
-        when(produtoService.criarProduto(any(Type: Produto.class))).thenReturn(produtoSalvo);
+        //nome, preco
+        Produto produtoNovo = new Produto("teclado Mecânico",450.0);
+        //id, nome, preco
+        Produto produtoSalvo = new Produto(1L,"teclado Mecânico",450.0);
+        //type
+        when(produtoService.criarProduto(any(Produto.class))).thenReturn(produtoSalvo);
 
         mockMvc.perform(
             post("/produtos")
@@ -35,6 +45,6 @@ public class ProdutoControllerTest {
         .andExpect(status().isOk())
 
         .andExpect(jsonPath("$.id").value(1L))
-        .andExpect(jsonPath("$.nome").value("teclado Mecânico"))
+        .andExpect(jsonPath("$.nome").value("teclado Mecânico"));
     }
 }
