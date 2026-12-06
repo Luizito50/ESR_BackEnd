@@ -12,8 +12,8 @@ public class ProdutoController {
         this.produtoService = produtoService;
     }
 
-   @PostMapping 
-   public Produto criarProduto(@RequestBody Produto produto) {
+    @PostMapping
+    public Produto criarProduto(@RequestBody Produto produto) {
         return produtoService.criarProduto(produto);
     }
 
