@@ -11,3 +11,4 @@ API RESTful desenvolvida durante o curso de Java com Spring Boot estruturada a p
 - **H2 Database** (Banco de dados relacional em memória + H2 Console)
 - **JUnit 5 & Mockito** (Testes unitários e de integração com `MockMvc` e `@DataJpaTest`)
 - **Maven** (Gerenciamento de dependências e build)
+- **Vscode** (Maveb for java e extensin pack for java)
